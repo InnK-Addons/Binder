@@ -6,7 +6,7 @@
 ## X-Sirus: true
 ## SavedVariablesPerCharacter: BinderMinimapSettings
 ## SavedVariables: Binder_Settings
-## OptionalDeps: ElvUI
+## OptionalDeps: ElvUI, !InnK-Libs
 
 libs\LibStub\LibStub.lua
 libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
