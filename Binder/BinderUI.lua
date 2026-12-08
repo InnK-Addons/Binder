@@ -86,7 +86,7 @@ do
     frame:SetFrameStrata("LOW")
     do
         local frame = frame:CreateFontString("Binder_Title_Text1", "ARTWORK", "GameFontNormal")
-        frame:SetText("Binder 2.4.1")
+        frame:SetText("Binder 2.4.2")
         frame:ClearAllPoints()
         frame:SetPoint("CENTER", frame:GetParent(), "CENTER", 0, 0)
     end
