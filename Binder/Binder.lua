@@ -112,7 +112,8 @@ function Binder_OnLoad(self)
 end
 
 function Binder_OnEvent(self, event, ...)
-    if ( event == "ADDON_LOADED" ) then
+    if event == "ADDON_LOADED" and ... == "Binder" then
+        self:UnregisterEvent("ADDON_LOADED")
         Binder_MinimapButton_OnLoad();
         Minimap_Checkbox_WhenLoaded();
     end		
