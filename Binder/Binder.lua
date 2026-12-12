@@ -1,4 +1,5 @@
-local f = CreateFrame("frame")
+local f = CreateFrame("Frame", "BinderKeyBoundProxy", UIParent)
+f:Hide()
 
 f.BindMapping = {
     ActionButton1               = "ACTIONBUTTON1",
@@ -683,24 +684,16 @@ end
 --**************************************************************************************
 
 
-f:RegisterEvent("PLAYER_LOGIN")
-
-f:SetScript("OnEvent", function(self, event, ...)
-  if self[event] then
-    return self[event](self, event, ...)
-  end
-end)
-
 function f:GetHotkey()
   return LibKeyBound:ToShortKey(GetBindingKey(self:GetBindAction()))
 end
 
 function f:GetBindAction()
-  return f.BindMapping[self:GetName()]
+  return self.BindMapping[self.buttonName]
 end
 
 function f:SetKey(key)
-  SetBinding(key, f.BindMapping[self:GetName()])
+  SetBinding(key, self:GetBindAction())
 end
 
 function f:GetBindings()
@@ -724,25 +717,30 @@ function f:ClearBindings()
   end
 end
 
-function f:PLAYER_LOGIN()
-  for name, _ in pairs(f.BindMapping) do
-    local button = getglobal(name)
-    if button then
-      local OnEnter = button:GetScript("OnEnter")
-      button:SetScript("OnEnter", function(self)
-        LibKeyBound:Set(self)
-        return OnEnter and OnEnter(self)
-      end)
-      button.GetHotkey = self.GetHotkey
-      button.SetKey = self.SetKey
-      button.GetBindings = self.GetBindings
-      button.GetBindAction = self.GetBindAction
-      button.ClearBindings = self.ClearBindings
-    end
-  end
-
-  self:UnregisterEvent("PLAYER_LOGIN")
-  self.PLAYER_LOGIN = nil
+function f:GetActionName()
+  return self.buttonName
 end
 
+local function UpdateBindingTarget(self)
+  if InCombatLockdown() then return end
+  local button = GetMouseFocus()
+  local name = button and button:GetName()
+  if not name or not self.BindMapping[name] then return end
 
+  self.buttonName = name
+  self:ClearAllPoints()
+  self:SetAllPoints(button)
+  LibKeyBound:Set(self)
+end
+
+LibKeyBound.RegisterCallback(f, "LIBKEYBOUND_ENABLED", function()
+  f:Show()
+end)
+
+LibKeyBound.RegisterCallback(f, "LIBKEYBOUND_DISABLED", function()
+  f:Hide()
+  f:ClearAllPoints()
+  f.buttonName = nil
+end)
+
+f:SetScript("OnUpdate", UpdateBindingTarget)
