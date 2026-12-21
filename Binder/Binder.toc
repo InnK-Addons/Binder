@@ -1,7 +1,9 @@
 ## Interface: 30300
 ## Title: |cff00ff00Binder|r
 ## Notes-ruRU: Позволяет создавать профили привязок клавиш для быстрого переключения между разными наборами. Поддерживает до 2 клавиш на действие.
-## Version: 2.4.4
+## Version: 2.4.5
+## X-InnK: 1
+## X-InnK-Name: Binder
 ## Author: Tensai (порт Accidev)
 ## X-Sirus: true
 ## SavedVariablesPerCharacter: BinderMinimapSettings
